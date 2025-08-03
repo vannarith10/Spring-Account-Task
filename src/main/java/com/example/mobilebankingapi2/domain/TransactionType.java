@@ -6,11 +6,13 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Setter
 @Getter
 @NoArgsConstructor
 @Entity // to create table
-@Table(name = "table") // to set table name
+@Table(name = "transaction_type") // to set table name
 public class TransactionType {
 
     @Id
@@ -18,19 +20,15 @@ public class TransactionType {
     private Integer id;
 
 
-
-    @Column(nullable = false, unique = true, length = 50)
-    private String typeName;
-
+    @Column(nullable = false, unique = true, length = 100)
+    private String type;
 
 
     @Column(nullable = false)
-    private Boolean isActive;
+    private Boolean isDeleted;
 
 
-
-    @OneToOne
-    @JoinColumn(name = "transaction")
-    private Transaction transaction;
+    @OneToMany(mappedBy = "transactionType")
+    private List<Transaction> transaction;
 
 }

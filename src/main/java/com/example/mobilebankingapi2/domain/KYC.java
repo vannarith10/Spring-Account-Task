@@ -15,23 +15,29 @@ import lombok.Setter;
 public class KYC {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id; //UUID
+    private Integer id;
 
+    @Column(unique = true, nullable = false, length = 50)
+    private String nationalCardId;
 
-    private String nationalIdCard;
-
-
+    @Column(nullable = false)
     private Boolean isVerified;
 
-
+    @Column(nullable = false)
     private Boolean isDeleted;
 
 
 
     //KYC primary key is the value from Customer
-    @OneToOne
-    @MapsId //Used to map this relationship into id on the top (value of id = customer_id)
+
+//    @OneToOne(optional = false)
+//    @MapsId //Used to map this relationship into id on the top (value of id = customer_id)
+//    @JoinColumn(name = "customer_id")
+//    private Customer customer;
+
+
+    @OneToOne(optional = false)
+    @MapsId
     @JoinColumn(name = "customer_id")
     private Customer customer;
 }

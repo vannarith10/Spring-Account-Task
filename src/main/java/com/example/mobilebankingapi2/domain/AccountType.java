@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -15,22 +17,14 @@ public class AccountType {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
-
+    private Long id;
 
 
     @Column(nullable = false, unique = true, length = 50)
-    private String typeName;
+    private String type;
 
 
-
-    @Column(nullable = false)
-    private Boolean isActive;
-
-
-
-    @OneToOne
-    @JoinColumn(name = "account_id")
-    private Accounts accounts;
+    @OneToMany(mappedBy = "accountType")
+    private List<Accounts> accounts;
 
 }

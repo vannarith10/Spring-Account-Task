@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 @Getter
@@ -21,35 +23,60 @@ public class Customer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-
-
     @Column(nullable = false)
     private String fullName;
-
-
 
     @Column(length = 15, nullable = false)
     private String gender;
 
-
+    @Column(nullable = false)
+    private LocalDate dob;
 
     @Column(unique = true)
     private String email;
 
-
-
     @Column(unique = true)
     private String phoneNumber;
-
-
 
     @Column(columnDefinition = "Text")
     private String remark;
 
 
 
+    @Column(length = 100)
+    private String address;
+
+    @Column(length = 100)
+    private String cityOrProvince;
+
+    @Column(length = 100)
+    private String country;
+
+    @Column(length = 100)
+    private String zipCode;
+
+
+
+    @Column(length = 100)
+    private String employmentType;
+
+    @Column(length = 100)
+    private String position;
+
+    @Column(length = 100)
+    private String companyName;
+
+    @Column(length = 100)
+    private String mainSourceOfIncome;
+
+    @Column(length = 100)
+    private BigDecimal monthlyIncomeRange;
+
+
+
+
     @Column(nullable = false)
-    private Boolean status;
+    private Boolean isDeleted;
 
 
     /// //////////////////////////////
@@ -59,6 +86,18 @@ public class Customer {
 
 
     @OneToOne(mappedBy = "customer", cascade = CascadeType.ALL)
-    @PrimaryKeyJoinColumn
     private KYC kyc;
+
+
+    @ManyToOne
+    private CustomerSegment customerSegment;
 }
+
+
+
+
+
+
+
+
+

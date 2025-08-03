@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Setter
@@ -19,39 +20,28 @@ public class Transaction {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Integer id;
 
+    @Column(nullable = false)
+    private BigDecimal amount;
 
-
-    @Column(nullable = false, length = 100)
-    private Integer transactionNumber;
-
-
+    @Column(length = 50)
+    private String remark;
 
     @Column(nullable = false)
-    private Double amount;
-    private LocalDate transactionDate;
+    private Boolean isDeleted;
 
 
-
-    @Column(nullable = false)
-    private Boolean isProcessed;
-
+    @ManyToOne(optional = false)
+    private TransactionType transactionType;
 
     // Issues
     // Join with Account not AccountType
-    @OneToOne
-    @JoinColumn(name = "sender_account")
+    @ManyToOne(optional = false)
     private Accounts senderAccount;
 
 
-
-    @OneToOne
-    @JoinColumn(name = "receiver_account")
+    @ManyToOne(optional = false)
     private Accounts receiverAccount;
 
 
-
-    @OneToOne
-    @JoinColumn(name = "transaction_type")
-    private TransactionType transactionType;
 
 }

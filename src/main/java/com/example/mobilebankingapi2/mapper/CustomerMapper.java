@@ -4,10 +4,7 @@ import com.example.mobilebankingapi2.domain.Customer;
 import com.example.mobilebankingapi2.dto.CreateCustomerRequest;
 import com.example.mobilebankingapi2.dto.CustomerResponse;
 import com.example.mobilebankingapi2.dto.UpdateCustomerRequest;
-import org.mapstruct.BeanMapping;
-import org.mapstruct.Mapper;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.NullValuePropertyMappingStrategy;
+import org.mapstruct.*;
 
 @Mapper(componentModel = "spring")
 public interface CustomerMapper {
@@ -24,6 +21,7 @@ public interface CustomerMapper {
 
 
     // Mapping From CustomerRequest to Customer
+    @Mapping(source = "customerSegment", target = "customerSegment.segment", ignore = true)
     Customer toCustomer(CreateCustomerRequest createCustomerRequest);
 
 

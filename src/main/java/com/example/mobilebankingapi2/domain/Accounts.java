@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -21,30 +23,38 @@ public class Accounts {
     private String accountNumber;
 
 
+    @Column(nullable = false, length = 50)
+    private String accountName;
+
+
 
     @Column(nullable = false, length = 50)
     private String accountCurrency;
 
 
+    @Column(nullable = false)
+    private BigDecimal balance;
+
 
     @Column(nullable = false)
-    private Double balance;
+    private BigDecimal overLimit;
 
+
+    @Column(nullable = false)
+    private Boolean isHide;
 
 
     @Column(nullable = false)
     private Boolean isDeleted;
 
 
-
     @ManyToOne //many to one --> doesn't have mappedBy
-    @JoinColumn(name = "customer_id") // set column name = customer_id
+    @JoinColumn(nullable = false, name = "customer_id", referencedColumnName = "id") // set column name = customer_id
     private Customer customer; // auto name = customer_id
 
 
-
-    @OneToOne
-    @JoinColumn(name = "account_type")
+    @ManyToOne
     private AccountType accountType;
+
 
 }

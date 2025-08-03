@@ -10,8 +10,15 @@ import org.mapstruct.*;
 public interface AccountMapper {
 
     // Map from AccountRequest to Account
+    @Mapping(target = "accountCurrency", ignore = true)
+    @Mapping(target = "accountType", ignore = true)
     Accounts toAccount(CreateAccountRequest createAccountRequest);
+
+    @Mapping(source = "accountType.type", target = "accountType") // To map from object to String, because in AccountResponse we use AccountType as String (accountType has its type as AccountType not String)
     AccountResponse toAccountResponse(Accounts accounts);
+
+
+
 
 
 

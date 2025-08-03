@@ -5,6 +5,7 @@ import com.example.mobilebankingapi2.dto.CreateCustomerRequest;
 import com.example.mobilebankingapi2.dto.CustomerResponse;
 import com.example.mobilebankingapi2.dto.UpdateCustomerRequest;
 import com.example.mobilebankingapi2.service.CustomerService;
+import com.example.mobilebankingapi2.service.Impl.CustomerServiceImpl;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,6 +20,7 @@ public class CustomerController {
 
     // This is a dependency
     private final CustomerService customerService; // Service is a dependency of Controller
+    private final CustomerServiceImpl customerServiceImpl;
 
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
@@ -74,6 +76,14 @@ public class CustomerController {
     @DeleteMapping("/delete/{phoneNumber}")
     public void deleteCustomer(@PathVariable String phoneNumber) {
         customerService.deleteByPhoneNumber(phoneNumber);
+    }
+
+
+
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PutMapping("/disable/{phoneNumber}")
+    public void disableByPhoneNumber(@PathVariable String phoneNumber) {
+        customerServiceImpl.disableByPhoneNumber(phoneNumber);
     }
 
 }
